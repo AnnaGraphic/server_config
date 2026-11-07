@@ -55,7 +55,7 @@ in
 
         serviceConfig = {
           ExecStart = ''
-            ${pkgs.opencode}/bin/opencode serve \
+            ${opencode2}/bin/opencode serve \
               --hostname 0.0.0.0 \
               --port 4096
           '';
