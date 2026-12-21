@@ -28,6 +28,16 @@
       isReadOnly = false;
     };
 
+    bindMounts."/server-config" = {
+      hostPath = "/home/panda/Sync/code/server";
+      isReadOnly = true;
+    };
+
+    bindMounts."/opt/agent-skills" = {
+      hostPath = "/home/panda/Sync/code/agent-skills";
+      isReadOnly = true;
+    };
+
     privateNetwork = true;
 
     hostAddress = "192.168.100.20";
