@@ -95,8 +95,10 @@
         description = "Pi Coding Agent";
         wantedBy = [ "multi-user.target" ];
 
+        # keep an open stdin source to run pi as a persistent RPC service
         serviceConfig = {
-          ExecStart = "${pkgs.bash}/bin/bash -lc 'exec ${pkgs.coreutils}/bin/tail -f /dev/null | exec ${pkgs.pi}/bin/pi --mode rpc --verbose'";
+          ExecStart = "${pkgs.bash}/bin/bash -lc 'exec ${pkgs.pi}/bin/pi --mode rpc --verbose
+ < <(${pkgs.coreutils}/bin/tail -f /dev/null)'";
           Restart = "on-failure";
           RestartSec = "5s";
           User = "pi";
