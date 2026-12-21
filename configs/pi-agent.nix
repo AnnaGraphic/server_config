@@ -49,6 +49,23 @@
         ../configs/packages.nix
       ];
 
+      environment.etc."pi-agent/models.json".text =
+        builtins.toJSON {
+          providers.cbase = {
+            baseUrl = "https://ai.cbrp3.c-base.org/ollama/v1";
+            api = "openai-completions";
+            # non-empty string required
+            apiKey = "ollama";
+
+            models = [{
+              id = "qwen3-coder:30b";
+              name = "c-base Qwen3 Coder Next";
+              contextWindow = 262144;
+              input = [ "text" ];
+            }];
+          };
+        };
+
       networking = {
         useHostResolvConf = lib.mkForce false;
       };
@@ -101,6 +118,10 @@
         };
       };
 
+      systemd.tmpfiles.rules = [
+        "d /var/lib/pi-agent/.pi/agent 0750 pi pi -"
+        "L+ /var/lib/pi-agent/.pi/agent/models.json - - - - /etc/pi-agent/models.json"
+      ];
       system.stateVersion = "25.11";
     };
   };
