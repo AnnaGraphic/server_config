@@ -51,6 +51,7 @@
         group = "pi";
         home = "/var/lib/pi-agent";
         createHome = true;
+        shell = pkgs.bashInteractive;
       };
       users.groups.pi = {};
 
@@ -60,6 +61,7 @@
         git
         nodejs
         python3
+        pi
       ];
 
       systemd.services.pi-agent = {
