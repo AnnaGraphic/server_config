@@ -28,6 +28,16 @@
       isReadOnly = false;
     };
 
+    bindMounts."/server-config" = {
+      hostPath = "/home/panda/Sync/code/server";
+      isReadOnly = true;
+    };
+
+    bindMounts."/opt/agent-skills" = {
+      hostPath = "/home/panda/Sync/code/agent-skills";
+      isReadOnly = true;
+    };
+
     privateNetwork = true;
 
     hostAddress = "192.168.100.20";
@@ -38,6 +48,23 @@
       imports = [
         ../configs/packages.nix
       ];
+
+      environment.etc."pi-agent/models.json".text =
+        builtins.toJSON {
+          providers.cbase = {
+            baseUrl = "https://ai.cbrp3.c-base.org/ollama/v1";
+            api = "openai-completions";
+            # non-empty string required
+            apiKey = "ollama";
+
+            models = [{
+              id = "qwen3-coder:30b";
+              name = "c-base Qwen3 Coder Next";
+              contextWindow = 262144;
+              input = [ "text" ];
+            }];
+          };
+        };
 
       networking = {
         useHostResolvConf = lib.mkForce false;
@@ -51,6 +78,7 @@
         group = "pi";
         home = "/var/lib/pi-agent";
         createHome = true;
+        shell = pkgs.bashInteractive;
       };
       users.groups.pi = {};
 
@@ -60,14 +88,17 @@
         git
         nodejs
         python3
+        pi
       ];
 
       systemd.services.pi-agent = {
         description = "Pi Coding Agent";
         wantedBy = [ "multi-user.target" ];
 
+        # keep an open stdin source to run pi as a persistent RPC service
         serviceConfig = {
-          ExecStart = "${pkgs.bash}/bin/bash -lc 'exec ${pkgs.coreutils}/bin/tail -f /dev/null | exec ${pkgs.pi}/bin/pi --mode rpc --verbose'";
+          ExecStart = "${pkgs.bash}/bin/bash -lc 'exec ${pkgs.pi}/bin/pi --mode rpc --verbose
+ < <(${pkgs.coreutils}/bin/tail -f /dev/null)'";
           Restart = "on-failure";
           RestartSec = "5s";
           User = "pi";
@@ -89,6 +120,10 @@
         };
       };
 
+      systemd.tmpfiles.rules = [
+        "d /var/lib/pi-agent/.pi/agent 0750 pi pi -"
+        "L+ /var/lib/pi-agent/.pi/agent/models.json - - - - /etc/pi-agent/models.json"
+      ];
       system.stateVersion = "25.11";
     };
   };
