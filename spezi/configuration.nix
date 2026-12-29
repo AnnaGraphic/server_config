@@ -10,6 +10,7 @@
       ../configs/dic.nix
       ../configs/packages.nix
       ../configs/pi-agent.nix
+      ../configs/tincr.nix
       ../configs/wireguard.nix
       ../configs/wetter.nix
       ./configs/alacritty.nix

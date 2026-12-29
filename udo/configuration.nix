@@ -8,6 +8,7 @@
   imports =
     [
       ../configs/dic.nix
+      ../configs/tincr.nix
       ../configs/wireguard.nix
       ./configs/alacritty.nix
       ./configs/monitoring.nix
