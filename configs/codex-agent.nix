@@ -104,7 +104,7 @@
       systemd.tmpfiles.rules = [
         "d /var/lib/codex-agent/.codex 0750 codex codex -"
       ];
-      system.stateVersion = "25.11";
+      system.stateVersion = "26.05";
     };
   };
 }
