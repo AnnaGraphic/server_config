@@ -83,6 +83,7 @@
           Restart = "on-failure";
           RestartSec = "5s";
           User = "codex";
+          Group = "codex";
           StateDirectory = "codex-agent";
           WorkingDirectory = "/var/lib/codex-agent";
           StandardOutput = "journal";
@@ -93,6 +94,12 @@
           PrivateTmp = true;
           ProtectSystem = "strict";
           ProtectHome = true;
+          Environment = [
+            "HOME=/var/lib/codex-agent"
+            "CODEX_HOME=/var/lib/codex-agent/.codex"
+            "OLLAMA_BASE_URL=http://ai.cbrp3.c-base.org/v1"
+            "OPENAI_API_KEY=ollama"
+          ];
         };
 
         environment = {
