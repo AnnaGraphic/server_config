@@ -9,6 +9,7 @@
     [
       ../configs/dic.nix
       ../configs/packages.nix
+      ../configs/codex-agent.nix
       ../configs/pi-agent.nix
       ../configs/tincr.nix
       ../configs/wireguard.nix
